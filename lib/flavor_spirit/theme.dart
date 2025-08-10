@@ -16,15 +16,16 @@ final List<Shadow> _appBarTextShadows =
         )
         .toList();
 const String _displayFontFamily = 'Display Font';
-const Color _menuFontColor = Color(0xFFd6102b);
+const Color _errorColor = Color(0xFF470b0d);
 final Color _darkBackgroundColor = Colors.grey[850]!;
 const BorderSide _border = BorderSide(color: Colors.black, width: 2);
 final BorderSide _borderSlim = _border.copyWith(width: 1);
 final Color _historyBackgroundColor = Colors.grey.shade400;
-const Color _primaryColor = Color(0xFF15928c);
-const Color _secondaryColor = Color(0xFFbafb00);
+const Color _primaryColor = Color(0xFF3f3f3f);
+const Color _secondaryColor = Color(0xFFFF9800);
 const double _primaryButtonHeight = 40;
 const double _appBarHeight = 54;
+const Color _weatherCardColor = Color(0xFFFFD18C);
 
 final _toggleableColorSelected = WidgetStateProperty.resolveWith<Color?>(
   (Set<WidgetState> states) =>
@@ -34,7 +35,7 @@ final _toggleableColorSelected = WidgetStateProperty.resolveWith<Color?>(
 final _colorScheme = ColorScheme.fromSeed(
   seedColor: _primaryColor,
   secondary: _secondaryColor,
-  error: _menuFontColor,
+  error: _errorColor,
   surface: Colors.white,
 );
 
@@ -44,7 +45,7 @@ final ThemeData theme = ThemeData(
     titleLarge: const TextStyle(
       fontFamily: _displayFontFamily,
       fontSize: 16,
-      color: _menuFontColor,
+      color: _secondaryColor,
     ),
     headlineMedium: const TextStyle(
       fontFamily: _displayFontFamily,
@@ -91,12 +92,12 @@ final ThemeData theme = ThemeData(
   cardTheme: const CardThemeData(
     margin: EdgeInsets.zero,
     shape: Border(bottom: _border),
-    color: Color(0xFFb3dddd),
+    color: _weatherCardColor,
   ),
   progressIndicatorTheme: const ProgressIndicatorThemeData(
     color: _secondaryColor,
   ),
-  expansionTileTheme: const ExpansionTileThemeData(iconColor: _menuFontColor),
+  expansionTileTheme: const ExpansionTileThemeData(iconColor: _secondaryColor),
   checkboxTheme: CheckboxThemeData(fillColor: _toggleableColorSelected),
   radioTheme: RadioThemeData(fillColor: _toggleableColorSelected),
   switchTheme: SwitchThemeData(
@@ -106,6 +107,12 @@ final ThemeData theme = ThemeData(
           : _colorScheme.outline,
     ),
     trackColor: _toggleableColorSelected,
+  ),
+  drawerTheme: DrawerThemeData(
+    backgroundColor: _darkBackgroundColor,
+    shape: const ContinuousRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.zero),
+    ),
   ),
 );
 
@@ -122,8 +129,12 @@ final FestivalTheme festivalTheme = FestivalTheme(
     ),
   ),
   menuTheme: theme.copyWith(
-    colorScheme: theme.colorScheme.copyWith(onSurface: _menuFontColor),
-    dividerColor: _menuFontColor,
+    colorScheme: theme.colorScheme.copyWith(
+      onSurface: Colors.white,
+      primary: _secondaryColor,
+      surface: _darkBackgroundColor,
+    ),
+    dividerColor: _secondaryColor,
   ),
   menuDrawerDecoration: const BoxDecoration(border: Border(right: _border)),
   appBarBorder: const Border(bottom: _border),

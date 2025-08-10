@@ -25,7 +25,9 @@ class Menu extends StatelessWidget {
   }) => Text(
     label,
     style: theme.textTheme.headlineMedium?.copyWith(
-      color: isCurrentRoute ? theme.colorScheme.onSurface : null,
+      color: isCurrentRoute
+          ? theme.colorScheme.primary
+          : theme.colorScheme.onSurface,
     ),
   );
 
@@ -41,7 +43,9 @@ class Menu extends StatelessWidget {
       data: theme.iconTheme,
       child: Icon(
         icon,
-        color: isCurrentRoute ? theme.colorScheme.onSurface : null,
+        color: isCurrentRoute
+            ? theme.colorScheme.primary
+            : theme.colorScheme.onSurface,
       ),
     ),
     onTap: onTap,

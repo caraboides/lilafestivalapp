@@ -5,24 +5,24 @@ import '../models/app_route.dart';
 import '../models/festival_config.dart';
 import '../models/lat_lng.dart';
 import '../models/reference.dart';
-import 'screens/drive/drive.dart';
 import 'screens/faq/faq.dart';
+import 'screens/site/site.dart';
 
 final FestivalConfig config = FestivalConfig(
-  festivalId: 'spirit_2019',
+  festivalId: 'spirit_2025',
   festivalName: 'Spirit',
   festivalFullName: 'Spirit Festival',
   festivalUrl: Uri.parse('https://www.spirit-festival.com'),
-  startDate: DateTime(2019, 8, 29),
-  endDate: DateTime(2019, 8, 31),
+  startDate: DateTime(2025, 8, 14),
+  endDate: DateTime(2025, 8, 16),
   daySwitchOffset: const Duration(hours: 3),
   fontReferences: ImmortalList([
     Reference(
-      label: 'No Continue',
+      label: 'Dirnaith',
       links: ImmortalList([
         Link(
-          url: Uri.parse('http://gomaricefont.web.fc2.com/'),
-          label: 'Goma Shin',
+          url: Uri.parse('https://www.facebook.com/typesgal'),
+          label: 'Typesgal',
         ),
       ]),
     ),
@@ -37,7 +37,7 @@ final FestivalConfig config = FestivalConfig(
     switch (stage) {
       case 'Mainstage':
         return CrossAxisAlignment.start;
-      case 'Stage II':
+      case 'Stage 2':
         return CrossAxisAlignment.end;
       default:
         return CrossAxisAlignment.center;
@@ -45,10 +45,10 @@ final FestivalConfig config = FestivalConfig(
   },
   routes: ImmortalList([
     FlatAppRoute(
-      path: Drive.path,
-      getName: Drive.title,
+      path: Site.path,
+      getName: Site.title,
       icon: Icons.map,
-      builder: Drive.builder,
+      builder: Site.builder,
     ),
     FlatAppRoute(
       path: FAQ.path,
@@ -57,7 +57,7 @@ final FestivalConfig config = FestivalConfig(
       builder: FAQ.builder,
     ),
   ]),
-  weatherGeoLocation: const LatLng(lat: 51.59, lng: 12.59),
-  weatherCityId: '6547727',
-  history: ImmortalList([const NestedRoute(key: 'spirit_2019', title: '2019')]),
+  weatherGeoLocation: const LatLng(lat: 52.1133042, lng: 12.0743505),
+  weatherCityId: '2876682',
+  history: ImmortalList.empty(),
 );

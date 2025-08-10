@@ -1,7 +1,7 @@
-flutter_icons:
+flutter_launcher_icons:
   image_path: "flavor_icons/spirit/icon.png"
   android: true
   adaptive_icon_background: "#000000"
-  adaptive_icon_foreground: "flavor_icons/spirit/icon_adaptive.png"
+  adaptive_icon_foreground: "flavor_icons/spirit/icon.png"
   ios: true
   remove_alpha_ios: true

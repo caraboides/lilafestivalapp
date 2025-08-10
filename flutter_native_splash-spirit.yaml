@@ -1,9 +1,9 @@
 flutter_native_splash:
   color: "#000000"
-  image: flavor_assets/party_san/flyer.png
+  image: flavor_assets/spirit/flyer.jpg
   android_12:
     color: "#000000"
-    image: flavor_assets/party_san/logo_splash.png
+    image: flavor_icons/spirit/icon_adaptive.png
   android_gravity: fill
   fullscreen: true
   web: false
