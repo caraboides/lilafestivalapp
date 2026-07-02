@@ -38,7 +38,7 @@
         </scene>
     </scenes>
     <resources>
-        <image name="LaunchImageParty_san" width="1080" height="1080"/>
+        <image name="LaunchImageParty_san" width="1050" height="1350"/>
         <image name="LaunchBackgroundParty_san" width="1" height="1"/>
     </resources>
 </document>

@@ -26,7 +26,7 @@ String _faqHeader(String fontUrl) =>
       font-family: 'Arial';
     }
     a:link, a:visited {
-      color: #E4BB8A;
+      color: #5B9BC1;
     }
     </style>
     </head>

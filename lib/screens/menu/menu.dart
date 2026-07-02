@@ -26,7 +26,7 @@ class Menu extends StatelessWidget {
     label,
     style: theme.textTheme.headlineMedium?.copyWith(
       color: isCurrentRoute
-          ? theme.colorScheme.primary
+          ? theme.colorScheme.secondary
           : theme.colorScheme.onSurface,
     ),
   );
@@ -44,7 +44,7 @@ class Menu extends StatelessWidget {
       child: Icon(
         icon,
         color: isCurrentRoute
-            ? theme.colorScheme.primary
+            ? theme.colorScheme.secondary
             : theme.colorScheme.onSurface,
       ),
     ),
@@ -59,7 +59,11 @@ class Menu extends StatelessWidget {
     required String currentRoutePath,
   }) => ExpansionTile(
     title: _buildEntryTitle(theme, route.getName()),
-    leading: IconTheme(data: theme.iconTheme, child: Icon(route.icon)),
+    leading: IconTheme(
+      data: theme.iconTheme,
+      child: Icon(route.icon, color: theme.colorScheme.onSurface),
+    ),
+    iconColor: theme.colorScheme.onSurface,
     initiallyExpanded: currentRoutePath.contains(route.path),
     children: route.nestedRoutes.map((nestedRoute) {
       final path = route.nestedRoutePath(nestedRoute);

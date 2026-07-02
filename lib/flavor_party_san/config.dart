@@ -56,6 +56,7 @@ final FestivalConfig config = FestivalConfig(
   weatherGeoLocation: const LatLng(lat: 51.25, lng: 10.67),
   weatherCityId: '2838240',
   history: ImmortalList([
+    const NestedRoute(key: 'party_san_2025', title: '2025'),
     const NestedRoute(key: 'party_san_2024', title: '2024'),
     const NestedRoute(key: 'party_san_2023', title: '2023'),
     const NestedRoute(key: 'party_san_2022', title: '2022'),

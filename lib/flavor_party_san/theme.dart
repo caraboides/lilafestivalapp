@@ -4,7 +4,7 @@ import '../models/theme.dart';
 
 const String _displayFontFamily = 'Display Font';
 final Color _primaryColor = Colors.grey[850]!;
-const Color _secondaryColor = Color(0xFFE4BB8A);
+const Color _secondaryColor = Color(0xFF5B9BC1);
 final Color _errorColor = Colors.redAccent.shade700;
 final Color _lightDividerColor = Colors.grey.shade800;
 final Color _historyBackgroundColor = Colors.grey.shade400;
@@ -13,6 +13,7 @@ final Color _cardColor = Color.alphaBlend(
   _secondaryColor,
 );
 const double _appBarHeight = 49;
+const double _tabIndicatorHeight = 2;
 
 final _toggleableColorSelected = WidgetStateProperty.resolveWith<Color?>(
   (Set<WidgetState> states) =>
@@ -66,14 +67,21 @@ final ThemeData theme = ThemeData(
     labelStyle: const TextStyle(
       fontFamily: _displayFontFamily,
       fontSize: 18,
-      color: Colors.white,
+      color: _secondaryColor,
     ),
     unselectedLabelStyle: TextStyle(
       fontFamily: _displayFontFamily,
       fontSize: 18,
       color: Colors.white.withAlpha(138),
     ),
+    indicator: const UnderlineTabIndicator(
+      borderSide: BorderSide(
+        width: _tabIndicatorHeight,
+        color: _secondaryColor,
+      ),
+    ),
     indicatorSize: TabBarIndicatorSize.tab,
+    dividerHeight: _tabIndicatorHeight,
   ),
   cardTheme: CardThemeData(
     margin: const EdgeInsets.only(bottom: 1),
@@ -132,7 +140,7 @@ final FestivalTheme festivalTheme = FestivalTheme(
   primaryButton: ({required label, required onPressed}) => ElevatedButton(
     style: ElevatedButton.styleFrom(
       backgroundColor: theme.colorScheme.secondary,
-      foregroundColor: theme.colorScheme.onSurface,
+      foregroundColor: theme.colorScheme.onSecondary,
     ),
     onPressed: onPressed,
     child: Text(label),

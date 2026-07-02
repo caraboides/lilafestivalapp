@@ -47,7 +47,12 @@ if (project.hasProperty('dart-defines')) {
 }
 
 android {
-    compileSdkVersion 35
+    compileSdkVersion 36
+
+    buildFeatures {
+        resValues = true
+        buildConfig = true
+    }
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -63,7 +68,7 @@ android {
         applicationIdSuffix dartEnvVars.APP_ID_SUFFIX
         versionNameSuffix dartEnvVars.VERSION_NAME_SUFFIX
         minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 35
+        targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
