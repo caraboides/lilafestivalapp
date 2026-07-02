@@ -111,7 +111,7 @@ class Notifications {
     tz.initializeTimeZones();
     final currentTimeZone = await FlutterTimezone.getLocalTimezone();
     _log.debug('Setting local timezone to $currentTimeZone');
-    tz.setLocalLocation(tz.getLocation(currentTimeZone));
+    tz.setLocalLocation(tz.getLocation(currentTimeZone.identifier));
 
     if (!permissionsGranted) {
       // Did not receive permission to send notifications, skip initialization
@@ -120,7 +120,7 @@ class Notifications {
 
     await _plugin
         .initialize(
-          const InitializationSettings(
+          settings: const InitializationSettings(
             android: AndroidInitializationSettings(Constants.notificationIcon),
             iOS: DarwinInitializationSettings(),
           ),
@@ -144,21 +144,21 @@ class Notifications {
       );
       await _plugin
           .zonedSchedule(
-            notificationId,
-            _config.festivalName,
-            '{band} plays at {time} on the {stage}!'.i18n.fill({
+            id: notificationId,
+            title: _config.festivalName,
+            body: '{band} plays at {time} on the {stage}!'.i18n.fill({
               'band': event.bandName,
               'time': 'HH:mm'.i18n.dateFormat(event.start.value),
               'stage': event.stage,
             }),
             // TODO(SF): FEATURE configuration option?
-            tz.TZDateTime.from(
+            scheduledDate: tz.TZDateTime.from(
               event.start.value.subtract(
                 const Duration(minutes: notificationTimePeriodInMinutes),
               ),
               tz.local,
             ),
-            NotificationDetails(
+            notificationDetails: NotificationDetails(
               android: _androidPlatformChannelSpecifics,
               iOS: _iosPlatformChannelSpecifics,
             ),
@@ -175,7 +175,7 @@ class Notifications {
 
   Future<void> cancelNotification(NotificationId notificationId) {
     _log.debug('Cancel notification with id $notificationId');
-    return _plugin.cancel(notificationId).catchError((error) {
+    return _plugin.cancel(id: notificationId).catchError((error) {
       _log.error('Cancelling notification failed', error);
     });
   }

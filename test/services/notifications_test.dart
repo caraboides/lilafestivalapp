@@ -172,14 +172,17 @@ void main() {
         // Schedule missing
         verify(
           notificationsPlugin.zonedSchedule(
-            2,
-            'name',
-            'band2 plays at 21:00 on the stage!',
-            tz.TZDateTime.from(
+            id: 2,
+            title: 'name',
+            body: 'band2 plays at 21:00 on the stage!',
+            scheduledDate: tz.TZDateTime.from(
               startDate.add(const Duration(minutes: 45)),
               tz.local,
             ),
-            argThat(NotificationDetailsMatcher()),
+            notificationDetails: argThat(
+              NotificationDetailsMatcher(),
+              named: 'notificationDetails',
+            ),
             payload:
                 '{"band":"band2","id":"event2",'
                 '"hash":${event2.hashCode}}',
@@ -189,14 +192,17 @@ void main() {
         // Reschedule changed
         verify(
           notificationsPlugin.zonedSchedule(
-            4,
-            'name',
-            'band4 plays at 23:00 on the stage!',
-            tz.TZDateTime.from(
+            id: 4,
+            title: 'name',
+            body: 'band4 plays at 23:00 on the stage!',
+            scheduledDate: tz.TZDateTime.from(
               startDate.add(const Duration(minutes: 165)),
               tz.local,
             ),
-            argThat(NotificationDetailsMatcher()),
+            notificationDetails: argThat(
+              NotificationDetailsMatcher(),
+              named: 'notificationDetails',
+            ),
             payload:
                 '{"band":"band4","id":"event4",'
                 '"hash":${event4.hashCode}}',
@@ -206,41 +212,41 @@ void main() {
         // Do not schedule existing + obsolete
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            0,
-            any,
-            any,
-            any,
-            any,
+            id: 0,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            1,
-            any,
-            any,
-            any,
-            any,
+            id: 1,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            3,
-            any,
-            any,
-            any,
-            any,
+            id: 3,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            5,
-            any,
-            any,
-            any,
-            any,
+            id: 5,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
@@ -254,13 +260,13 @@ void main() {
           testSchedule,
           testEvents,
         );
-        verify(notificationsPlugin.cancel(3, tag: null));
-        verify(notificationsPlugin.cancel(4, tag: null));
-        verify(notificationsPlugin.cancel(5, tag: null));
-        verify(notificationsPlugin.cancel(6, tag: null));
-        verify(notificationsPlugin.cancel(7, tag: null));
-        verifyNever(notificationsPlugin.cancel(1, tag: null));
-        verifyNever(notificationsPlugin.cancel(2, tag: null));
+        verify(notificationsPlugin.cancel(id: 3, tag: null));
+        verify(notificationsPlugin.cancel(id: 4, tag: null));
+        verify(notificationsPlugin.cancel(id: 5, tag: null));
+        verify(notificationsPlugin.cancel(id: 6, tag: null));
+        verify(notificationsPlugin.cancel(id: 7, tag: null));
+        verifyNever(notificationsPlugin.cancel(id: 1, tag: null));
+        verifyNever(notificationsPlugin.cancel(id: 2, tag: null));
       });
 
       test('handles error retrieving pending notifications', () async {
@@ -273,14 +279,17 @@ void main() {
         );
         verify(
           notificationsPlugin.zonedSchedule(
-            1,
-            'name',
-            'band1 plays at 20:00 on the stage!',
-            tz.TZDateTime.from(
+            id: 1,
+            title: 'name',
+            body: 'band1 plays at 20:00 on the stage!',
+            scheduledDate: tz.TZDateTime.from(
               startDate.subtract(const Duration(minutes: 15)),
               tz.local,
             ),
-            argThat(NotificationDetailsMatcher()),
+            notificationDetails: argThat(
+              NotificationDetailsMatcher(),
+              named: 'notificationDetails',
+            ),
             payload:
                 '{"band":"band1","id":"event1",'
                 '"hash":${event1.hashCode}}',
@@ -289,14 +298,17 @@ void main() {
         );
         verify(
           notificationsPlugin.zonedSchedule(
-            2,
-            'name',
-            'band2 plays at 21:00 on the stage!',
-            tz.TZDateTime.from(
+            id: 2,
+            title: 'name',
+            body: 'band2 plays at 21:00 on the stage!',
+            scheduledDate: tz.TZDateTime.from(
               startDate.add(const Duration(minutes: 45)),
               tz.local,
             ),
-            argThat(NotificationDetailsMatcher()),
+            notificationDetails: argThat(
+              NotificationDetailsMatcher(),
+              named: 'notificationDetails',
+            ),
             payload:
                 '{"band":"band2","id":"event2",'
                 '"hash":${event2.hashCode}}',
@@ -305,14 +317,17 @@ void main() {
         );
         verify(
           notificationsPlugin.zonedSchedule(
-            4,
-            'name',
-            'band4 plays at 23:00 on the stage!',
-            tz.TZDateTime.from(
+            id: 4,
+            title: 'name',
+            body: 'band4 plays at 23:00 on the stage!',
+            scheduledDate: tz.TZDateTime.from(
               startDate.add(const Duration(minutes: 165)),
               tz.local,
             ),
-            argThat(NotificationDetailsMatcher()),
+            notificationDetails: argThat(
+              NotificationDetailsMatcher(),
+              named: 'notificationDetails',
+            ),
             payload:
                 '{"band":"band4","id":"event4",'
                 '"hash":${event4.hashCode}}',
@@ -321,25 +336,25 @@ void main() {
         );
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            3,
-            any,
-            any,
-            any,
-            any,
+            id: 3,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            5,
-            any,
-            any,
-            any,
-            any,
+            id: 5,
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );
-        verifyNever(notificationsPlugin.cancel(any));
+        verifyNever(notificationsPlugin.cancel(id: anyNamed('id')));
       });
 
       test('does nothing if schedule is empty', () async {
@@ -350,14 +365,14 @@ void main() {
           MySchedule.empty(),
           testEvents,
         );
-        verifyNever(notificationsPlugin.cancel(any));
+        verifyNever(notificationsPlugin.cancel(id: anyNamed('id')));
         verifyNever(
           notificationsPlugin.zonedSchedule(
-            any,
-            any,
-            any,
-            any,
-            any,
+            id: anyNamed('id'),
+            title: anyNamed('title'),
+            body: anyNamed('body'),
+            scheduledDate: anyNamed('scheduledDate'),
+            notificationDetails: anyNamed('notificationDetails'),
             androidScheduleMode: anyNamed('androidScheduleMode'),
           ),
         );

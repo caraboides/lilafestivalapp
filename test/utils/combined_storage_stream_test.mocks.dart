@@ -31,6 +31,7 @@ import 'package:optional/optional_internal.dart' as _i2;
 // ignore_for_file: unnecessary_parenthesis
 // ignore_for_file: camel_case_types
 // ignore_for_file: subtype_of_sealed_class
+// ignore_for_file: invalid_use_of_internal_member
 
 class _FakeOptional_0<T> extends _i1.SmartFake implements _i2.Optional<T> {
   _FakeOptional_0(Object parent, Invocation parentInvocation)
@@ -97,8 +98,8 @@ class MockAppStorage extends _i1.Mock implements _i7.AppStorage {
   }
 
   @override
-  set directory(String? _directory) => super.noSuchMethod(
-    Invocation.setter(#directory, _directory),
+  set directory(String? value) => super.noSuchMethod(
+    Invocation.setter(#directory, value),
     returnValueForMissingStub: null,
   );
 
