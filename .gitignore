@@ -45,6 +45,7 @@ app.*.map.json
 # App related
 assets
 .env
+*.pem
 
 # iOS/XCode related
 **/ios/**/*.mode1v3

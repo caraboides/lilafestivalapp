@@ -9,12 +9,12 @@ import 'screens/faq/faq.dart';
 import 'screens/shuttle/shuttle.dart';
 
 final FestivalConfig config = FestivalConfig(
-  festivalId: 'party_san_2025',
+  festivalId: 'party_san_2026',
   festivalName: 'Party.San',
   festivalFullName: 'Party.San Open Air',
   festivalUrl: Uri.parse('https://www.party-san.de'),
-  startDate: DateTime(2025, 8, 7),
-  endDate: DateTime(2025, 8, 9),
+  startDate: DateTime(2026, 8, 6),
+  endDate: DateTime(2026, 8, 8),
   daySwitchOffset: const Duration(hours: 3),
   fontReferences: ImmortalList([
     Reference(

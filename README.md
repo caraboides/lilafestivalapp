@@ -11,7 +11,7 @@ Generic festival app with specific festivals as flavors:
 
 Place `.env` file in the root directory.
 <!-- TODO(SF) BUILD release mention signing keys -->
-<!-- flutter v 3.0.5 -->
+<!-- flutter v 3.44.4 -->
 
 ### Generate app icons for all flavors
 
@@ -83,6 +83,8 @@ There is also a helper script to switch to the newest version of a festivals:
 
 * Update initial `bands.json` and `schedule.json`
 * Update `assets` if necessary (display font, flyer, menu logo, splash logo, ...)
+  * Update configs for splash screens and maybe icons
+  * Regenerate splash screens, possibly icons
 * Update infos if necessary:
   * HTML for FAQs, shuttle plan etc
   * Styling for htmls: font + colors
@@ -93,8 +95,8 @@ There is also a helper script to switch to the newest version of a festivals:
   * Update font reference if necessary
   * Update weather info if necessary
   * Update stage alignment if necessary
-* Possibly change default year in `switch.sh` script
-* Update colors in `theme.dart` if necessary
+  * Possibly change default year in `switch.sh` script
+  * Update colors in `theme.dart` if necessary
 
 ## Maintenance
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 FLAVOR=$1
-YEAR=2025
+YEAR=2026
 
 if [[ -z $FLAVOR ]]; then
   echo "Please specify a flavor: [spirit|party_san]"
