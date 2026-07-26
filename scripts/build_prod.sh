@@ -21,6 +21,7 @@ fi
 
 echo "Starting build..."
 flutter build apk --split-per-abi --flavor $FLAVOR \
+  --dart-define=APP_NAME_PREFIX="" \
   --dart-define=WEATHER_API_KEY=$WEATHER_API_KEY \
   --dart-define=FESTIVAL_HUB_BASE_URL=$FESTIVAL_HUB_BASE_URL \
   -t lib/main_$FLAVOR.dart \
