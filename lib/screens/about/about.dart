@@ -103,7 +103,7 @@ class About extends StatelessWidget {
         'festivalName': _config.festivalName,
       }),
       applicationVersion: version,
-      applicationLegalese: 'Copyright 2019 - 2020 Projekt LilaHerz 💜'.i18n,
+      applicationLegalese: 'Copyright 2019 - 2026 Projekt LilaHerz 💜'.i18n,
     );
   }
 
@@ -177,6 +177,35 @@ class About extends StatelessWidget {
               const SizedBox(height: 5),
               ..._buildMessages(_config.aboutMessages),
               const SizedBox(height: 13),
+              _divider,
+              Card.outlined(
+                color: _theme.aboutTheme.scaffoldBackgroundColor,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "It's not a system... It's a fucking disgrace!",
+                      style: _theme.bannerTextStyle,
+                    ),
+                    Text(
+                      'Wipe the propaganda from your face!',
+                      style: _theme.bannerTextStyle,
+                    ),
+                    const SizedBox(height: 5),
+                    Align(
+                      alignment: AlignmentGeometry.centerRight,
+                      child: Text(
+                        'Vulvodynia × Acrania - Guillotine Necktie',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          color: _theme.historyTheme.scaffoldBackgroundColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
               _divider,
               const SizedBox(height: 5),
               _licensesButton,

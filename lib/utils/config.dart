@@ -19,20 +19,12 @@ final GlobalConfig config = GlobalConfig(
       label: 'Stephanie Freitag',
       links: ImmortalList([
         Link(url: Uri.parse('https://github.com/strangeAeon')),
-        Link(
-          url: Uri.parse('https://twitter.com/_death_may_die_'),
-          label: '@_death_may_die_',
-        ),
       ]),
     ),
     Reference(
       label: 'Christian Hennig',
       links: ImmortalList([
         Link(url: Uri.parse('https://github.com/caraboides')),
-        Link(
-          url: Uri.parse('https://twitter.com/carabiodes'),
-          label: '@carabiodes',
-        ),
       ]),
     ),
   ]),

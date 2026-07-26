@@ -31,8 +31,8 @@ final FestivalConfig config = FestivalConfig(
     Reference(
       links: ImmortalList([
         Link(
-          imageAssetPath: 'assets/mar.gif',
-          url: Uri.parse('https://www.facebook.com/MetalHeadsAgainst/'),
+          imageAssetPath: 'assets/logo_abmn.jpg',
+          url: Uri.parse('https://linktr.ee/AntifascistBMNetwork'),
         ),
       ]),
     ),
