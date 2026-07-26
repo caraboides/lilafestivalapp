@@ -46,6 +46,7 @@ Run in the app for a specific festival in development mode as follows:
 
 ## Build production version
 
+Ensure to update the version in `pubspec.yaml`.
 Build the production apk for a specific festival as follows:
 
 ```sh

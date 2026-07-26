@@ -55,7 +55,7 @@ class BandListItem extends StatelessWidget {
     final theme = Theme.of(context);
     return MaterialColorTransition(
       color: bandWithEvents.isPlaying(currentTime)
-          ? theme.colorScheme.secondary
+          ? theme.colorScheme.secondary.withAlpha(166)
           : theme.canvasColor,
       child: InkWell(
         onTap: () =>

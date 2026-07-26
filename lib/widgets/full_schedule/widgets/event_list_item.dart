@@ -21,7 +21,9 @@ class EventListItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return MaterialColorTransition(
-      color: isPlaying ? theme.colorScheme.secondary : theme.canvasColor,
+      color: isPlaying
+          ? theme.colorScheme.secondary.withAlpha(166)
+          : theme.canvasColor,
       child: InkWell(
         onTap: () => BandDetailView.openFor(event.bandName, context: context),
         child: SafeArea(
