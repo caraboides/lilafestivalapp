@@ -116,7 +116,10 @@ class About extends StatelessWidget {
           final packageInfo = snapshot.data!;
           return _theme.primaryButton(
             label: MaterialLocalizations.of(context).viewLicensesButtonLabel,
-            onPressed: () => _showLicenses(context, packageInfo.version),
+            onPressed: () => _showLicenses(
+              context,
+              '${packageInfo.version}-${packageInfo.buildNumber}',
+            ),
           );
         }
         return Container();
