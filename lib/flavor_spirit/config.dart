@@ -9,12 +9,12 @@ import 'screens/faq/faq.dart';
 import 'screens/site/site.dart';
 
 final FestivalConfig config = FestivalConfig(
-  festivalId: 'spirit_2025',
+  festivalId: 'spirit_2026',
   festivalName: 'Spirit',
   festivalFullName: 'Spirit Festival',
   festivalUrl: Uri.parse('https://www.spirit-festival.com'),
-  startDate: DateTime(2025, 8, 14),
-  endDate: DateTime(2025, 8, 16),
+  startDate: DateTime(2026, 8, 20),
+  endDate: DateTime(2026, 8, 22),
   daySwitchOffset: const Duration(hours: 3),
   fontReferences: ImmortalList([
     Reference(
@@ -59,5 +59,5 @@ final FestivalConfig config = FestivalConfig(
   ]),
   weatherGeoLocation: const LatLng(lat: 52.1133042, lng: 12.0743505),
   weatherCityId: '2876682',
-  history: ImmortalList.empty(),
+  history: ImmortalList([const NestedRoute(key: 'spirit_2025', title: '2025')]),
 );
